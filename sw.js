@@ -1,5 +1,5 @@
 /* Rig Skills offline shell. Bump V when any game or page changes. */
-var V = "rigskills-v3";
+var V = "rigskills-v4";
 var CORE = [
   "./index.html",
   "./manifest.webmanifest",
