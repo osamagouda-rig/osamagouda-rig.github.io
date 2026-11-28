@@ -464,6 +464,7 @@ async function afterHuman(ok){
  if(pos[0]===100)return win(0);
  await sleep(300);botsTurn();
 }
+function waitNext(id,ms){return new Promise(function(res){var done=false;function fin(){if(done)return;done=true;res()}var el=$(id);if(el)el.onclick=fin;setTimeout(fin,ms)})}
 async function botsTurn(){
  for(let b=1;b<=2;b++){
   const q=rq[b],ok=Math.random()<PBOT[b],ans=ok?q.a:q.w[Math.floor(Math.random()*q.w.length)];
@@ -471,8 +472,8 @@ async function botsTurn(){
   const head=`<span class="tag" style="background:#223245;color:#cfe">${NAMES[b]}'s question</span>${illOf(q)}<div class="q">${q.q}</div>`;
   $("panel").innerHTML=head+`<div class="why"><div class="think">${NAMES[b]} is thinking<span class="dots"><i>.</i><i>.</i><i>.</i></span></div></div>`;
   await new Promise(r=>setTimeout(r,7500));
-  $("panel").innerHTML=head+`<div class="why"><div>${NAMES[b]} answers: <b>${ans.replace(/\.$/,"")}</b></div><div class="res ${ok?"g":"r"}">${ok?"Correct. It rolls and moves.":"Wrong. Right answer: "+q.a.replace(/\.$/,"")+". No move."}</div></div>`;
-  await new Promise(r=>setTimeout(r,3000));
+  $("panel").innerHTML=head+`<div class="why"><div>${NAMES[b]} answers: <b>${ans.replace(/\.$/,"")}</b></div><div class="res ${ok?"g":"r"}">${ok?"Correct. It rolls and moves.":"Wrong. Right answer: "+q.a.replace(/\.$/,"")+". No move."}</div></div><div style="margin-top:12px"><button class="btn" id="bnext">Continue</button></div>`;
+  await waitNext("bnext",20000);
   if(!ok){log(`${NAMES[b]} missed its question. No move.`);continue}
   const t=await step(b,NAMES[b]+" is");log(`${NAMES[b]} answered right, ${t}.`);
   if(pos[b]===100)return win(b);
