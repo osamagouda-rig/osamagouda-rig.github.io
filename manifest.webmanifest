@@ -1,0 +1,27 @@
+{
+  "name": "Rig Skills - Snakes & Ladders",
+  "short_name": "Rig Skills",
+  "description": "Four rig stations, 400 questions. Snakes and Ladders for rig engineers. Free, works offline, no sign-up. Designed by Osama Gouda.",
+  "id": "./",
+  "start_url": "./index.html?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#0e141b",
+  "theme_color": "#0e141b",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mud Pump", "short_name": "Mud Pump", "url": "mud.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Drawworks", "short_name": "Drawworks", "url": "dw.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Diesel Engine", "short_name": "Engine", "url": "eng.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "BOP Closing Unit", "short_name": "BOP", "url": "bop.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
